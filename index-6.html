@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e5131d">
+<meta name="format-detection" content="telephone=no">
+<title>⚠️ ALERTA DE ANIVERSÁRIO: 07/12</title>
+
+<!-- Fontes: Bangers (gritos de meme), Rubik (títulos), Plus Jakarta Sans (texto), Space Mono (códigos) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@500;700;800&family=Rubik:wght@600;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+
+<!-- Confetes -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+<style>
+/* =========================================================
+   CORES
+   ========================================================= */
+:root{
+  --red:#e5131d;
+  --red2:#a90a12;
+  --yellow:#ffd60a;
+  --pink:#ff4fa3;
+  --cyan:#2fd8ff;
+  --green:#2ee86a;
+  --orange:#ff8a00;
+  --purple:#9b5cff;
+  --ink:#111;
+  --cream:#fff7e6;
+  --bounce:cubic-bezier(.34,1.56,.64,1);
+  --out:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:hidden;width:100%}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  color:var(--ink);
+  background-color:var(--red);
+  background-image:radial-gradient(rgba(0,0,0,.2) 1.6px, transparent 1.8px); /* pontinhos de gibi */
+  background-size:14px 14px;
+  min-height:100vh;min-height:100dvh;line-height:1.5;
+}
+body.locked{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;
+  touch-action:manipulation;-webkit-user-select:none;user-select:none} /* sem zoom de toque duplo */
+img,video{display:block;max-width:100%}
+
+/* Cartão: borda grossa preta + sombra dura */
+.box{background:var(--cream);border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink)}
+
+/* Adesivos */
+.sticker{
+  display:inline-block;font-family:'Rubik',sans-serif;font-weight:900;font-size:.78rem;
+  text-transform:uppercase;letter-spacing:.04em;padding:6px 12px;
+  border:2.5px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);
+  transform:rotate(-3deg);background:var(--yellow);
+}
+.sticker.pink{background:var(--pink);color:#fff}
+.sticker.cyan{background:var(--cyan)}
+.sticker.green{background:var(--green)}
+
+/* =========================================================
+   ETAPA 1 — BLOQUEIO
+   ========================================================= */
+#gate{
+  position:fixed;inset:0;z-index:100;display:flex;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+  background-color:var(--red);
+  background-image:radial-gradient(rgba(0,0,0,.25) 1.6px, transparent 1.8px);background-size:12px 12px;
+  transition:opacity .6s var(--out), transform .6s var(--out);
+}
+#gate.gone{opacity:0;transform:scale(1.25) rotate(4deg);pointer-events:none}
+.gate-card{
+  position:relative;margin:auto;width:100%;max-width:410px;text-align:center;
+  background:var(--yellow);border:4px solid var(--ink);border-radius:22px;
+  box-shadow:8px 8px 0 var(--ink);padding:32px 18px 26px;overflow:hidden;
+}
+.gate-card.shake{animation:shake .45s}
+.tape{position:absolute;left:-10%;right:-10%;height:14px;
+  background:repeating-linear-gradient(-45deg,var(--ink) 0 12px,var(--yellow) 12px 24px);
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.tape.top{top:0}
+.tape.bot{bottom:0}
+.siren{font-size:3rem;display:inline-block;animation:siren .7s ease-in-out infinite}
+@keyframes siren{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.15)}}
+.gate-title{
+  font-family:'Bangers',Impact,'Arial Black',sans-serif;font-weight:400;font-size:clamp(1.8rem,9vw,2.5rem);line-height:1;
+  color:var(--red);text-shadow:3px 3px 0 var(--ink);margin:6px 0 10px;letter-spacing:.02em;
+}
+.gate-sub{font-weight:800;font-size:.95rem;margin-bottom:14px}
+.detector{
+  text-align:left;background:var(--ink);color:var(--green);border-radius:12px;padding:12px 14px;
+  font-family:'Space Mono',monospace;font-size:.72rem;margin-bottom:18px;
+}
+.detector p{margin:2px 0}
+.detector .hot{color:var(--yellow)}
+.meter{height:12px;border-radius:99px;background:#333;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:30%;border-radius:inherit;
+  background:linear-gradient(90deg,var(--green),var(--yellow),var(--red));transition:width 1s var(--out)}
+.detector.done .meter i{width:100%}
+
+.btn-yes{
+  width:100%;min-height:58px;padding:16px 14px;border-radius:16px;
+  font-family:'Rubik',sans-serif;font-weight:900;font-size:1.05rem;color:#fff;
+  background:var(--red);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);
+  animation:pulse 1.1s ease-in-out infinite;transition:transform .12s, box-shadow .12s;
+}
+.btn-yes:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.05}}
+.btn-yes.loading{animation:none;background:var(--purple)}
+.btn-no{
+  margin-top:14px;min-height:44px;padding:8px 16px;border-radius:10px;font-weight:800;font-size:.85rem;
+  background:#fff;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  transition:transform .25s var(--bounce);
+}
+.btn-no.dead{opacity:.55;pointer-events:none}
+.gate-foot{margin-top:12px;font-size:.7rem;font-weight:700;opacity:.75}
+
+#flash{position:fixed;inset:0;background:#fff;z-index:150;opacity:0;pointer-events:none}
+#flash.go{animation:flash .6s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-12px) rotate(-3deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
+
+/* =========================================================
+   LETREIRO "URGENTE"
+   ========================================================= */
+.ticker{
+  position:sticky;top:0;z-index:60;display:flex;align-items:stretch;
+  padding-top:env(safe-area-inset-top);
+  background:var(--yellow);border-bottom:3px solid var(--ink);overflow:hidden;
+  opacity:0;transition:opacity .6s .3s;
+}
+.ticker.show{opacity:1}
+.ticker .tag{flex:none;background:var(--ink);color:var(--yellow);font-family:'Bangers',Impact,'Arial Black',sans-serif;font-size:1.05rem;
+  padding:6px 10px;display:flex;align-items:center;letter-spacing:.05em}
+.ticker .run{overflow:hidden;flex:1;display:flex;align-items:center}
+.ticker .inner{display:inline-block;white-space:nowrap;font-weight:800;font-size:.84rem;padding-left:12px;
+  animation:marquee 30s linear infinite;will-change:transform}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* =========================================================
+   CONTEÚDO
+   ========================================================= */
+main{
+  position:relative;max-width:520px;margin:0 auto;overflow-x:clip;
+  padding:22px max(16px, env(safe-area-inset-right)) calc(44px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  opacity:0;transform:translateY(30px);transition:opacity .8s var(--out) .2s, transform .8s var(--out) .2s;
+}
+main.show{opacity:1;transform:none}
+section{margin-top:52px}
+.sec-head{margin-bottom:16px}
+.sec-head h2{
+  font-family:'Bangers',Impact,'Arial Black',sans-serif;font-weight:400;font-size:clamp(1.75rem,8.5vw,2.3rem);line-height:1.02;letter-spacing:.02em;
+  color:var(--yellow);text-shadow:3px 3px 0 var(--ink);-webkit-text-stroke:1.2px var(--ink);margin-top:12px;
+}
+.sec-head p{color:#fff;font-weight:700;font-size:.92rem;margin-top:6px;text-shadow:1px 1px 0 rgba(0,0,0,.4)}
+
+.reveal{opacity:0;transform:translateY(30px) rotate(-1deg);transition:opacity .6s var(--out), transform .6s var(--bounce)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;text-align:center;padding-top:8px}
+.big13{
+  position:absolute;left:50%;top:-10px;transform:translateX(-50%) rotate(-8deg);z-index:-1;
+  font-family:'Bangers',Impact,'Arial Black',sans-serif;font-size:min(62vw,300px);line-height:1;color:rgba(255,255,255,.09);pointer-events:none;
+}
+.feliz{
+  font-family:'Bangers',Impact,'Arial Black',sans-serif;font-size:clamp(2.5rem,13vw,3.6rem);line-height:.95;margin-top:14px;
+  color:var(--yellow);-webkit-text-stroke:2px var(--ink);text-shadow:5px 5px 0 var(--ink);transform:rotate(-3deg);
+}
+.name-sticker{
+  display:inline-block;max-width:100%;margin-top:12px;padding:6px 20px 2px;
+  font-family:'Bangers',Impact,'Arial Black',sans-serif;font-size:clamp(3.2rem,17vw,5rem);line-height:1;letter-spacing:.03em;
+  background:#fff;color:var(--red);border:4px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);
+  animation:wobble 3s ease-in-out infinite;
+}
+@keyframes wobble{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-2deg) scale(1.03)}}
+.hero-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.nicks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.nick{
+  min-height:44px;padding:8px 14px;border-radius:12px;font-family:'Rubik',sans-serif;font-weight:900;font-size:.95rem;
+  border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+}
+.nick:nth-child(5n+1){background:var(--yellow);rotate:-4deg}
+.nick:nth-child(5n+2){background:var(--cyan);rotate:3deg}
+.nick:nth-child(5n+3){background:var(--pink);color:#fff;rotate:-2deg}
+.nick:nth-child(5n+4){background:var(--green);rotate:4deg}
+.nick:nth-child(5n+5){background:#fff;color:var(--red);rotate:-3deg}
+.nick.boing{animation:boing .55s var(--bounce)}
+@keyframes boing{0%{scale:1}30%{scale:1.35}60%{scale:.9}100%{scale:1}}
+.tap-hint{color:#fff;font-weight:800;font-size:.78rem;margin-top:12px}
+
+.age{margin-top:26px;text-align:left;padding:14px 16px}
+.age-top{display:flex;justify-content:space-between;font-family:'Rubik',sans-serif;font-weight:900;font-size:.8rem}
+.age .meter{height:18px;border:2.5px solid var(--ink);background:#fff;margin-top:8px}
+.age .meter i{width:0;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--orange) 10px 20px);transition:width 2.4s var(--out)}
+.age.in .meter i{width:99%}
+.age .err{margin-top:8px;font-family:'Space Mono',monospace;font-size:.72rem;color:var(--red2);opacity:0;transition:opacity .3s 2.4s}
+.age.in .err{opacity:1}
+
+/* ---------- ETAPA 2 — FICHA CRIMINAL ---------- */
+.dossier{position:relative;padding:18px 16px 20px;overflow:hidden}
+.dossier-head{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-18px -16px 14px;padding:10px 16px;
+  background:var(--ink);color:var(--yellow);font-family:'Space Mono',monospace;font-size:.68rem;
+}
+.mugshot{display:flex;gap:12px;align-items:center;margin-bottom:12px;padding-right:84px}
+.mug{flex:none;position:relative;width:84px;height:100px;border:3px solid var(--ink);border-radius:8px;font-size:2.6rem;overflow:hidden;
+  background:repeating-linear-gradient(0deg,#ddd 0 10px,#cfcfcf 10px 11px);display:flex;align-items:center;justify-content:center}
+/* foto do mugshot: preenche o quadro + régua de altura por cima */
+.mug img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(.9)}
+.mug.has-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 14px)}
+.mug-plate{position:absolute;left:0;right:0;bottom:0;z-index:1;background:var(--ink);color:#fff;
+  font-family:'Space Mono',monospace;font-size:.55rem;text-align:center;padding:1px 0}
+.mug-txt b{display:block;font-family:'Bangers',Impact,'Arial Black',sans-serif;font-weight:400;font-size:1.7rem;line-height:1;color:var(--red)}
+.mug-txt span{font-family:'Space Mono',monospace;font-size:.68rem}
+.ficha{display:grid;gap:6px;margin-bottom:14px}
+.ficha div{display:flex;justify-content:space-between;gap:12px;font-size:.86rem;border-bottom:2px dashed #d8cdb4;padding-bottom:5px}
+.ficha dt{font-weight:700;opacity:.7}
+.ficha dd{font-weight:800;text-align:right}
+.crimes-title{font-family:'Rubik',sans-serif;font-weight:900;font-size:.9rem;margin-bottom:6px;color:var(--red2)}
+.crimes{list-style:none;display:grid;gap:6px;margin-bottom:16px}
+.crimes li{font-size:.86rem;font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:7px 10px}
+.crimes li::before{content:"⚖️ "}
+.msg{font-size:1rem;font-weight:700;white-space:pre-line;background:var(--yellow);border:2.5px solid var(--ink);border-radius:12px;padding:12px}
+.sign{margin-top:12px;font-weight:800;font-size:.88rem;color:var(--red2)}
+.stamp{
+  position:absolute;right:10px;top:58px;transform:rotate(16deg);
+  font-family:'Bangers',Impact,'Arial Black',sans-serif;font-size:1.05rem;letter-spacing:.04em;line-height:1;text-align:center;
+  color:var(--red);border:3px solid var(--red);border-radius:8px;padding:5px 7px;background:rgba(255,247,230,.9);
+}
+.dossier.in .stamp{animation:stampIn .45s var(--bounce) .5s both}
+@keyframes stampIn{from{transform:rotate(16deg) scale(3);opacity:0}to{transform:rotate(16deg) scale(1);opacity:1}}
+
+/* ---------- URNA ---------- */
+.urna{background:#d8d2c2;padding:12px}
+.urna-label{display:flex;justify-content:space-between;align-items:center;font-family:'Rubik',sans-serif;font-weight:900;font-size:.7rem;margin-bottom:8px}
+.screen{background:#f4f3ee;border:3px solid #444;border-radius:8px;min-height:200px;padding:12px;font-family:'Rubik',sans-serif;transition:background .2s}
+.screen.shake{animation:shake .4s}
+.screen.banned{background:#ffd9d9}
+.scr-small{font-size:.72rem;font-weight:800;opacity:.7}
+.scr-role{font-size:1.02rem;font-weight:900;margin:2px 0 12px}
+.digits{display:flex;gap:8px;margin-bottom:12px}
+.digits span{width:44px;height:54px;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:900;background:#fff}
+.digits span.blink{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{background:var(--ink)}}
+.cand{display:flex;gap:12px;align-items:center}
+.cand-photo{flex:none;width:66px;height:80px;border:2.5px solid var(--ink);background:#ddd;display:flex;align-items:center;justify-content:center;font-size:2.2rem;overflow:hidden}
+.cand-photo img{width:100%;height:100%;object-fit:cover}
+.cand-info p{font-size:.82rem;font-weight:700;margin:2px 0}
+.cand-info b{font-weight:900}
+.scr-hint{font-size:.7rem;font-weight:700;border-top:2px solid #bbb;margin-top:12px;padding-top:6px}
+.scr-big{font-size:1.45rem;font-weight:900;color:var(--red2);line-height:1.1}
+.scr-txt{font-weight:800;margin-top:6px;font-size:.88rem}
+.fim{font-size:5.5rem;font-weight:900;text-align:center;line-height:1;margin-top:26px;letter-spacing:.06em}
+.again{display:block;margin:10px auto 0;min-height:44px;padding:0 12px;font-weight:800;font-size:.85rem;text-decoration:underline}
+.urna-tip{margin-top:10px;text-align:center;font-family:'Rubik',sans-serif;font-weight:900;font-size:.85rem;
+  background:#fff;border:2.5px solid var(--ink);border-radius:10px;padding:8px;transform:rotate(-1deg)}
+.urna-tip s{color:var(--red)}
+
+.keypad{background:#1b1b1b;border-radius:10px;padding:12px;margin-top:12px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.key{min-height:50px;background:#2d2d2d;color:#fff;border-radius:8px;font-family:'Rubik',sans-serif;font-weight:800;font-size:1.3rem;box-shadow:0 4px 0 #000;transition:transform .08s, box-shadow .08s}
+.key:active,.act:active{transform:translateY(4px);box-shadow:0 0 0 #000}
+.key.zero{grid-column:2}
+.acts{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin-top:10px}
+.act{min-height:50px;border-radius:8px;padding:0 2px;font-family:'Rubik',sans-serif;font-weight:900;font-size:.72rem;box-shadow:0 4px 0 #000;color:#111;transition:transform .08s, box-shadow .08s}
+.act.branco{background:#fff}
+.act.corrige{background:var(--orange)}
+.act.confirma{background:var(--green);font-size:.8rem}
+
+/* ---------- ETAPA 3 — VÍDEO ---------- */
+.clip + .clip{margin-top:34px}
+.clip-tag{display:inline-block;margin-bottom:8px}
+.clip-title{font-family:'Rubik',sans-serif;font-weight:900;font-size:1.05rem;color:#fff;margin-bottom:10px;text-shadow:2px 2px 0 var(--ink)}
+.frame{padding:8px;background:var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--yellow)}
+.frame-inner{position:relative;border-radius:12px;overflow:hidden;background:#000}
+/* funciona com vídeo em pé (celular) ou deitado */
+.frame-inner video{width:100%;height:auto;max-height:78vh;max-height:78svh;min-height:220px;background:#000;object-fit:contain}
+.frame-inner .placeholder{min-height:300px}
+.rec{position:absolute;top:8px;left:8px;z-index:2;pointer-events:none;font-family:'Space Mono',monospace;font-size:.66rem;color:#fff;
+  background:rgba(0,0,0,.6);padding:3px 7px;border-radius:6px;display:flex;align-items:center;gap:6px}
+.rec i{width:8px;height:8px;border-radius:50%;background:#ff2d4a;animation:blinkdot 1s steps(2) infinite}
+@keyframes blinkdot{50%{opacity:0}}
+.reacts{display:flex;gap:8px;margin-top:14px}
+.react{flex:1;min-height:46px;padding:6px;border-radius:12px;font-weight:900;font-size:.85rem;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .12s, box-shadow .12s}
+.react:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.placeholder{
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;
+  background:repeating-linear-gradient(45deg,var(--yellow) 0 16px,#ffe766 16px 32px);
+}
+.placeholder .big{font-size:2.2rem}
+.placeholder b{font-family:'Bangers',Impact,'Arial Black',sans-serif;font-weight:400;font-size:1.4rem;letter-spacing:.03em}
+.placeholder code{font-family:'Space Mono',monospace;font-size:.78rem;background:var(--ink);color:var(--green);padding:4px 8px;border-radius:6px}
+.placeholder small{font-weight:700;font-size:.72rem}
+
+/* ---------- ETAPA 4 — LOOT BOXES ---------- */
+.loot-status{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;margin-bottom:14px;font-family:'Rubik',sans-serif;font-weight:900;font-size:.82rem}
+.loot-status b{flex:none;background:var(--green);border:2px solid var(--ink);border-radius:8px;padding:2px 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.loot{
+  position:relative;text-align:center;padding:30px 8px 14px;border-radius:16px;min-width:0;
+  background:var(--bgc);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
+  transition:transform .15s, box-shadow .15s;
+}
+.loot:active{transform:translate(5px,5px) !important;box-shadow:0 0 0 var(--ink)}
+.rarity{position:absolute;top:8px;left:8px;font-family:'Rubik',sans-serif;font-weight:900;font-size:.58rem;padding:3px 6px;border-radius:6px;background:var(--ink);color:#fff;transform:rotate(-4deg)}
+.loot-num{font-family:'Bangers',Impact,'Arial Black',sans-serif;font-size:1.4rem;letter-spacing:.04em;line-height:1}
+.loot-sub{font-size:.76rem;font-weight:800;margin-top:4px;line-height:1.3;min-height:2.6em;overflow-wrap:anywhere}
+.loot-store{display:none;margin-top:6px;font-family:'Rubik',sans-serif;font-weight:900;font-size:.7rem;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:2px 6px}
+.loot.opened .loot-store{display:inline-block}
+
+.gift{position:relative;width:78px;height:70px;margin:0 auto 8px;animation:wiggle 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.gift .body{position:absolute;bottom:0;left:7px;right:7px;height:46px;border-radius:8px;background:var(--c1);border:3px solid var(--ink)}
+.gift .lid{position:absolute;top:12px;left:0;right:0;height:20px;border-radius:7px;background:var(--c2);border:3px solid var(--ink);
+  transform-origin:8% 100%;transition:transform .55s var(--bounce);z-index:2}
+.gift .body::before,.gift .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12px;transform:translateX(-50%);background:var(--rib);border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.gift .lid::after,.gift .lid i{content:"";position:absolute;top:-17px;width:20px;height:15px;border:4px solid var(--ink);background:var(--rib)}
+.gift .lid::after{left:calc(50% - 22px);border-radius:50% 50% 0 50%;transform:rotate(-12deg)}
+.gift .lid i{left:calc(50% + 2px);border-radius:50% 50% 50% 0;transform:rotate(12deg)}
+@keyframes wiggle{0%,74%,100%{transform:none}78%{transform:rotate(-10deg) translateY(-4px)}82%{transform:rotate(9deg) translateY(-6px)}86%{transform:rotate(-7deg)}90%{transform:rotate(5deg)}}
+.loot.opening .gift{animation:violent .55s ease-in-out}
+@keyframes violent{0%,100%{transform:none}15%{transform:rotate(-16deg) scale(1.1)}30%{transform:rotate(16deg) scale(1.2)}45%{transform:rotate(-14deg) scale(1.25)}60%{transform:rotate(12deg) scale(1.3)}80%{transform:scale(1.4)}}
+.loot.opened .gift{animation:none}
+.loot.opened .gift .lid{transform:translateY(-14px) rotate(-26deg)}
+.seal{position:absolute;right:-6px;top:44px;transform:rotate(-14deg) scale(0);font-family:'Rubik',sans-serif;font-weight:900;font-size:.64rem;
+  background:var(--green);border:2.5px solid var(--ink);padding:4px 7px;border-radius:7px;box-shadow:2px 2px 0 var(--ink);
+  transition:transform .45s var(--bounce);z-index:3}
+.loot.opened .seal{transform:rotate(-14deg) scale(1)}
+
+/* ---------- MODAL ---------- */
+.modal{position:fixed;inset:0;z-index:200;display:flex;overflow-y:auto;
+  padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  background:rgba(0,0,0,.65);opacity:0;transition:opacity .25s;overscroll-behavior:contain}
+.modal[hidden]{display:none}
+.modal.open{opacity:1}
+.modal-card{position:relative;margin:auto;width:100%;max-width:370px;text-align:center;overflow:hidden;padding:0 16px 16px;
+  transform:scale(.5) rotate(-8deg);transition:transform .5s var(--bounce)}
+.modal.open .modal-card{transform:none}
+.modal-top{margin:0 -16px 14px;padding:12px 10px 10px;background:var(--mc,var(--yellow));border-bottom:3px solid var(--ink)}
+.modal-top .em{font-size:2.4rem;display:inline-block;animation:siren 1s ease-in-out infinite}
+.modal-top h3{font-family:'Bangers',Impact,'Arial Black',sans-serif;font-weight:400;font-size:2rem;letter-spacing:.03em;line-height:1;margin-top:4px;text-shadow:2px 2px 0 #fff}
+.modal-rar{display:inline-block;font-family:'Rubik',sans-serif;font-weight:900;font-size:.66rem;padding:4px 9px;border-radius:6px;background:var(--ink);color:#fff;margin-bottom:10px}
+.prize{font-family:'Rubik',sans-serif;font-weight:900;font-size:1.2rem;line-height:1.2}
+.value{display:inline-block;margin:8px 0 12px;font-family:'Bangers',Impact,'Arial Black',sans-serif;font-size:2.2rem;letter-spacing:.03em;line-height:1;
+  color:var(--green);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg)}
+.code-box{font-family:'Space Mono',monospace;font-weight:700;font-size:clamp(1rem,5vw,1.2rem);letter-spacing:.05em;
+  background:var(--ink);color:var(--green);border:3px dashed var(--green);outline:3px solid var(--ink);
+  border-radius:12px;padding:14px 10px;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.modal-joke{font-weight:700;font-size:.84rem;margin:12px 0 14px}
+.btn-copy{width:100%;min-height:56px;border-radius:14px;font-family:'Rubik',sans-serif;font-weight:900;font-size:1.02rem;
+  background:var(--green);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .1s, box-shadow .1s, background .2s}
+.btn-copy:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+.btn-copy.ok{background:var(--yellow)}
+.btn-close{width:100%;min-height:48px;margin-top:10px;border-radius:12px;font-weight:900;background:#fff;border:3px solid var(--ink)}
+
+/* ---------- TOAST ---------- */
+.toast{position:fixed;left:50%;top:calc(50px + env(safe-area-inset-top));z-index:300;transform:translate(-50%,-260%) rotate(-2deg);transition:transform .5s var(--bounce);
+  display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 28px);pointer-events:none;
+  background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 14px 8px 10px;box-shadow:5px 5px 0 var(--ink)}
+.toast.show{transform:translate(-50%,0) rotate(-2deg)}
+.toast .ic{font-size:1.6rem}
+.toast b{display:block;font-family:'Rubik',sans-serif;font-weight:900;font-size:.62rem;color:var(--red)}
+.toast span{font-weight:800;font-size:.88rem}
+
+footer{text-align:center;color:#fff;font-weight:800;font-size:.82rem;margin-top:56px}
+.btn-complain{margin-top:12px;min-height:46px;padding:0 16px;border-radius:12px;font-weight:900;font-size:.85rem;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+
+/* Efeitos de "passar o mouse" só em quem tem mouse (no celular ficariam presos) */
+@media (hover:hover){
+  .loot:hover{transform:translateY(-3px)}
+  .nick:hover,.react:hover,.btn-complain:hover{filter:brightness(1.08)}
+}
+/* telas bem pequenas (iPhone SE / Android compacto) */
+@media (max-width:360px){
+  .grid{gap:10px}
+  .gift{transform:scale(.9)}
+  .loot-sub{font-size:.7rem}
+  .digits span{width:40px;height:50px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+
+<body class="locked">
+
+<!-- ======================= ETAPA 1: BLOQUEIO ======================= -->
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card" id="gateCard">
+    <div class="tape top"></div>
+    <div class="siren">🚨</div>
+    <h1 class="gate-title" id="gateTitle">⚠️ ALERTA DE ANIVERSÁRIO: 07/12 ⚠️</h1>
+    <p class="gate-sub" id="gateSub"></p>
+    <div class="detector" id="detector">
+      <p>&gt; escaneando avatar...</p>
+      <p>&gt; nível de noobice: <span class="hot" id="noob">calculando</span></p>
+      <p>&gt; detector de 13: <span class="hot" id="det13">...</span></p>
+      <p>&gt; idade: <span class="hot">CENSURADO 🤐</span></p>
+      <div class="meter"><i></i></div>
+    </div>
+    <button class="btn-yes" id="btnYes">Confirmo que sou eu (e aceito a zoeira)</button>
+    <button class="btn-no" id="btnNo">Não sou eu 🙄</button>
+    <p class="gate-foot">Ao clicar você abre mão de qualquer direito de reclamar. Juridicamente.</p>
+    <div class="tape bot"></div>
+  </div>
+</div>
+<div id="flash"></div>
+
+<!-- LETREIRO URGENTE -->
+<div class="ticker" id="ticker"><span class="tag">URGENTE</span><div class="run"><span class="inner" id="tickerTxt"></span></div></div>
+
+<!-- ======================= CONTEÚDO ======================= -->
+<main id="main">
+
+  <!-- HERO -->
+  <header class="hero reveal">
+    <div class="big13" aria-hidden="true">13</div>
+    <span class="sticker green">⬆ LEVEL UP!</span>
+    <div class="feliz">FELIZ NIVER,</div>
+    <div class="name-sticker" id="heroName">CAMILA</div>
+    <div class="hero-row">
+      <span class="sticker" id="heroDate">07/12</span>
+      <span class="sticker pink">FAZ O L 🫵</span>
+      <span class="sticker cyan">13 CONFIRMA</span>
+    </div>
+    <div class="nicks" id="nicks"></div>
+    <p class="tap-hint">👆 aperta nos apelidos (sim, todos)</p>
+    <div class="box age reveal" id="age">
+      <div class="age-top"><span>⏳ CARREGANDO IDADE...</span><span>99%</span></div>
+      <div class="meter"><i></i></div>
+      <p class="err">ERRO 404: idade alta demais pra exibir. Contate o suporte do INSS.</p>
+    </div>
+  </header>
+
+  <!-- ETAPA 2: FICHA CRIMINAL -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="sticker pink">ARQUIVO CONFIDENCIAL</span>
+      <h2>📁 Ficha Corrida da Aniversariante</h2>
+    </div>
+    <article class="box dossier reveal" id="dossier">
+      <div class="dossier-head"><span>PROCESSO Nº 0712/13</span><span>🔒 SIGILOSO</span></div>
+      <div class="stamp">CULPADA<br>DE SER<br>FASHIONISTA<br>DEMAIS</div>
+      <div class="mugshot">
+        <div class="mug" id="mug">🫣</div>
+        <div class="mug-txt"><b id="mugName">CAMILA</b><span>Procurada por: ser nooba<br>Recompensa: 13 Robux</span></div>
+      </div>
+      <dl class="ficha" id="ficha"></dl>
+      <p class="crimes-title">CRIMES COMETIDOS:</p>
+      <ul class="crimes" id="crimes"></ul>
+      <p class="msg" id="msg"></p>
+      <p class="sign" id="sign"></p>
+    </article>
+  </section>
+
+  <!-- URNA -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="sticker green">ELEIÇÕES 2026</span>
+      <h2>🗳️ Eleição pra Presidenta do Niver</h2>
+      <p>Digita o número da sua candidata e aperta CONFIRMA. Só tem uma opção certa. 😏</p>
+    </div>
+    <div class="box urna reveal">
+      <div class="urna-label"><span>JUSTIÇA ELEITORAL DO ROBLOX</span><span>🇧🇷</span></div>
+      <div class="screen" id="screen"></div>
+      <div class="keypad">
+        <div class="nums" id="nums"></div>
+        <div class="acts">
+          <button class="act branco" id="kBranco">BRANCO</button>
+          <button class="act corrige" id="kCorrige">CORRIGE</button>
+          <button class="act confirma" id="kConfirma">CONFIRMA</button>
+        </div>
+      </div>
+      <p class="urna-tip">⚠️ Dica: o número <u>NÃO</u> é 21+1 hein 👀 <s>(22)</s> 🚫</p>
+    </div>
+  </section>
+
+  <!-- ETAPA 3: VÍDEO -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="sticker cyan">MENSAGEM AO VIVO</span>
+      <h2>🎬 Tem recados pra você</h2>
+      <p>Aumenta o volume. E não chora (mentira, pode chorar).</p>
+    </div>
+    <div id="clips"></div>
+  </section>
+
+  <!-- ETAPA 4: LOOT BOXES -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="sticker">RECOMPENSAS</span>
+      <h2>🎁 Área de Patrocínio: Abra suas 6 Loot Boxes</h2>
+      <p>Toca numa caixa pra abrir. Dá pra abrir de novo se precisar copiar o código.</p>
+    </div>
+    <div class="box loot-status reveal"><span>💰 <span id="lootTotal">R$ 0</span> em patrocínio</span><b id="lootCount">0/6</b></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <footer>
+    Feito com ❤️ e zero habilidade no Roblox · <span id="footDate">07/12</span><br>
+    <button class="btn-complain" id="btnComplain">📢 Reclamar da zoeira</button>
+  </footer>
+</main>
+
+<!-- MODAL DO PRESENTE -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box modal-card" id="modalCard">
+    <div class="modal-top"><span class="em">🎉</span><h3 id="mTitle">LOOT DESBLOQUEADO!</h3></div>
+    <span class="modal-rar" id="mRar"></span>
+    <p class="prize" id="mPrize"></p>
+    <span class="value" id="mValue"></span>
+    <div class="code-box" id="mCode"></div>
+    <p class="modal-joke" id="mJoke"></p>
+    <button class="btn-copy" id="btnCopy">Copiar código</button>
+    <button class="btn-close" id="btnClose">Fechar</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" aria-live="polite"><span class="ic" id="toastIc">🏆</span><div><b id="toastLbl">CONQUISTA DESBLOQUEADA</b><span id="toastTxt"></span></div></div>
+
+<script>
+/* =================================================================
+   ✏️  CONFIG — EDITE TUDO AQUI (não precisa mexer no resto do código)
+   ================================================================= */
+const CONFIG = {
+  nome: "Camila",
+  data: "07/12",
+  apelidos: ["Fenix", "viic", "Mila", "Tia Pix", "Lula 13"],
+
+  // Tela de bloqueio
+  subtituloBloqueio: "Detectamos a presença de: mila (aka Fenixil, Fenix / viic / mila / tia pix).",
+
+  // Letreiro "URGENTE" que passa no topo
+  letreiro: [
+    "Camila fica mais velha e especialistas não sabem explicar",
+    "Fontes confirmam: ainda nooba no Roblox",
+    "FAZ O L 🫵",
+    "Tia Pix aceita presentes via Pix (óbvio)",
+    "Fenix renasce das cinzas pela 999ª vez após cair no void",
+    "13 CONFIRMA ✅",
+    "22 segue banido deste site 🚫",
+    "Avatar dela tem mais roupa que o guarda-roupa real"
+  ],
+
+  // Ficha: [rótulo, valor]
+  ficha: [
+    ["Nome", "Mila Nix"],
+    ["Vulgo", "Nix, Fenixil, viic, Mila, tia Pix"],
+    ["Número", "13 (né)"],
+    ["Classe", "Nooba Lendária 🐣"],
+    ["Nível", "+1 (já pede desconto de idosa)"],
+    ["Periculosidade", "Alta no Pix, baixa no obby"]
+  ],
+
+  crimes: [
+    "Morrer no obby fácil (reincidente)",
+    "Ser nooba no natural",
+    "Ser carregada",
+    "Só gastar robux em roupa e não em habilidade",
+    "Ficar mais velha sem autorização"
+  ],
+
+  // Mensagem principal (\n quebra linha)
+  mensagem: "feliz aniversário, tia pix🎂🔥. mais um ano ficando mais velha, mas a habilidade no roblox continua exatamente a mesma: zero. pelo menos hoje você não precisa se preocupar com ninguém pedindo pra 'salvar sua skin em arquivo e mandar no discord pra desenhar' hein, prometo que não é golpe... pode clicar nos presentes sem medo de perder a conta! 🤡",
+  assinatura: "— Assinado: presto, carniça e cia",
+
+  // Urna eletrônica
+  urna: {
+    numero: "13",
+    numeroProibido: "22",
+    cargo: "PRESIDENTA DO NIVER",
+    candidata: "CAMILA (FENIX)",
+    partido: "PNR — Partido dos Noobs do Roblox"
+  },
+
+  // 📸 Fotos (coloque os arquivos na MESMA pasta do index.html)
+  // Se a foto não existir, aparece o emoji no lugar — nada quebra.
+  fotos: {
+    mugshot: "mugshot.jpg",      // foto da ficha criminal
+    presidenta: "presidenta.jpg" // foto que aparece na urna quando digita 13
+  },
+
+  // 🎬 Vídeos (coloque os arquivos na MESMA pasta do index.html)
+  videos: [
+    { arquivo: "video1.mp4", etiqueta: "RECADO #1", titulo: "Um recadinho de presto 🎤" },
+    { arquivo: "video2.mp4", etiqueta: "RECADO #2", titulo: "E aqui um recado uwu pra você 🥺💌" }
+  ],
+
+  // 6 presentes — valor em reais (usado pra somar o total)
+  presentes: [
+    { caixa: "Patrocínio da Tia Pix",   raridade: "LENDÁRIA", loja: "Shopee",      valor: 200, codigo: "1313131313", piada: "Primeira vez na história que a Tia Pix RECEBE em vez de pedir." },
+    { caixa: "Fundo pra Robux",         raridade: "ÉPICA",    loja: "Roblox",      valor: 200, codigo: "1313131313", piada: "Agora dá pra continuar nooba, mas com skin cara." },
+    { caixa: "Vale-KPOP",    raridade: "PROMESSA", loja: "Shopee",      valor: 200, codigo: "1313131313", piada: "Promessa de campanha cumprida. Pode encher o carrinho. 🛒" },
+    { caixa: "Bolsa Fenix",    raridade: "RARA",     loja: "Google Play", valor: 200, codigo: "1313131313", piada: "Pra baixar app, comprar jogo e fingir que vai usar." },
+    { caixa: "Auxílio Comprinha Inútil", raridade: "SUSPEITA", loja: "Shopee",     valor: 200, codigo: "1313131313", piada: "Compra aquele trem de R$ 9,90 que chega em 40 dias." },
+    { caixa: "Caixa 13 (não é golpe)",  raridade: "CONFIRMA", loja: "Zift",        valor: 200, codigo: "1313131313", piada: "Juramos que não é golpe. 13 confirma. ✅" }
+  ]
+};
+/* ===================== FIM DO CONFIG ===================== */
+
+
+/* ---------- Utilidades ---------- */
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const brl = (v) => "R$ " + Number(v).toLocaleString("pt-BR");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const small = innerWidth < 500; // celular: menos confete = mais leve
+const COLORS = ["#ffd60a", "#e5131d", "#ff4fa3", "#2fd8ff", "#2ee86a", "#ffffff", "#9b5cff"];
+
+// [fundo do card, caixa, tampa, fita]
+const PALETA = [
+  ["#ffd60a", "#e5131d", "#ff4b55", "#fff"],
+  ["#2fd8ff", "#ff4fa3", "#ff86c0", "#ffd60a"],
+  ["#2ee86a", "#9b5cff", "#b98aff", "#ffd60a"],
+  ["#ff4fa3", "#ffd60a", "#ffe45c", "#e5131d"],
+  ["#ff8a00", "#2fd8ff", "#7ee6ff", "#e5131d"],
+  ["#ffffff", "#e5131d", "#ff4b55", "#ffd60a"]
+];
+
+function boom(opts) {
+  if (reduced || typeof confetti !== "function") return;
+  const o = Object.assign({ zIndex: 9999, colors: COLORS, disableForReducedMotion: true }, opts);
+  if (small && o.particleCount) o.particleCount = Math.round(o.particleCount * .6);
+  confetti(o);
+}
+
+// Bipes gerados pelo navegador (não precisa de arquivo de áudio)
+let actx;
+function beep(freq, dur, when = 0, type = "square", vol = .06) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + when;
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + .02);
+  } catch (e) {}
+}
+const buzz = () => { try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} }; // vibra no Android
+
+let toastTimer;
+function toast(txt, icon = "🏆", label = "CONQUISTA DESBLOQUEADA") {
+  $("#toastTxt").textContent = txt; $("#toastIc").textContent = icon; $("#toastLbl").textContent = label;
+  $("#toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 3300);
+}
+
+const STORAGE_KEY = "niver-mila-loot-v3";
+function loadOpened() { try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []); } catch (e) { return new Set(); } }
+function saveOpened(s) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...s])); } catch (e) {} }
+const opened = loadOpened();
+
+function placeholder(file, kind) {
+  const p = el("div", "placeholder");
+  p.append(el("div", "big", "🕵️"), el("b", null, kind + " sumiu!"), el("code", null, file),
+    el("small", null, "coloca esse arquivo na mesma pasta do index.html"));
+  return p;
+}
+
+
+/* ---------- Textos do CONFIG ---------- */
+$("#gateSub").textContent = CONFIG.subtituloBloqueio;
+$("#heroName").textContent = CONFIG.nome.toUpperCase();
+$("#mugName").textContent = CONFIG.nome.toUpperCase();
+$("#heroDate").textContent = CONFIG.data;
+$("#footDate").textContent = CONFIG.data;
+$("#msg").textContent = CONFIG.mensagem;
+$("#sign").textContent = CONFIG.assinatura;
+const tick = CONFIG.letreiro.join("   •   ") + "   •   ";
+$("#tickerTxt").textContent = tick + tick; // duplicado pro loop não ter buraco
+CONFIG.ficha.forEach(([k, v]) => { const r = el("div"); r.append(el("dt", null, k), el("dd", null, v)); $("#ficha").append(r); });
+CONFIG.crimes.forEach((c) => $("#crimes").append(el("li", null, c)));
+
+/* ---------- Foto do mugshot (se não achar o arquivo, fica o emoji) ---------- */
+(function mugshot() {
+  const src = (CONFIG.fotos || {}).mugshot;
+  if (!src) return;
+  const img = new Image();
+  img.alt = "Foto da ficha de " + CONFIG.nome;
+  img.onload = () => {
+    const box = $("#mug");
+    box.replaceChildren(img, el("span", "mug-plate", "0712-13"));
+    box.classList.add("has-photo");
+  };
+  img.src = src;
+})();
+
+CONFIG.apelidos.forEach((n, i) => {
+  const b = el("button", "nick", n);
+  b.addEventListener("click", () => {
+    b.classList.remove("boing"); void b.offsetWidth; b.classList.add("boing");
+    beep(500 + i * 120, .12, 0, "triangle", .08);
+    const r = b.getBoundingClientRect();
+    boom({ particleCount: 40, spread: 80, startVelocity: 30, scalar: .8,
+      origin: { x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height / 2) / innerHeight } });
+    if (/13/.test(n)) toast("FAZ O L 🫵", "🔴", "ALERTA VERMELHO");
+  });
+  $("#nicks").append(b);
+});
+
+
+/* ---------- ETAPA 1: desbloqueio ---------- */
+const noobT = ["calculando", "alto", "MUITO alto", "criminoso", "lendário 💀"];
+const det13 = ["...", "detectado", "1313%", "FAZ O L 🫵"];
+let ni = 0;
+const noobTimer = setInterval(() => {
+  ni++;
+  $("#noob").textContent = noobT[ni % noobT.length];
+  $("#det13").textContent = det13[Math.min(ni, det13.length - 1)];
+}, 650);
+
+// Botão "Não sou eu" que foge do dedo
+const noBtn = $("#btnNo");
+const noTexts = ["Não sou eu 🙄", "Volta aqui 😂", "Desiste", "Sabemos que é você", "Ok, é você sim ✅"];
+let tries = 0;
+function runAway(e) {
+  if (noBtn.classList.contains("dead")) return;
+  e.preventDefault();
+  tries++;
+  beep(220 + tries * 40, .1, 0, "sawtooth", .05);
+  if (tries >= noTexts.length - 1) {
+    noBtn.textContent = noTexts[noTexts.length - 1];
+    noBtn.style.transform = "none";
+    noBtn.classList.add("dead");
+    const c = $("#gateCard"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+    return;
+  }
+  noBtn.textContent = noTexts[tries];
+  const maxX = Math.min(110, ($("#gateCard").clientWidth - noBtn.offsetWidth) / 2 - 10);
+  const x = (Math.random() * 2 - 1) * maxX, y = -(Math.random() * 150 + 30);
+  noBtn.style.transform = `translate(${x}px, ${y}px) rotate(${(Math.random() * 30 - 15).toFixed(0)}deg)`;
+}
+noBtn.addEventListener("pointerdown", runAway);
+noBtn.addEventListener("click", runAway);
+
+let unlocked = false;
+$("#btnYes").addEventListener("click", () => {
+  if (unlocked) return;
+  unlocked = true;
+  const btn = $("#btnYes");
+  btn.classList.add("loading");
+  btn.textContent = "Verificando nível de noobice... 🔍";
+  $("#detector").classList.add("done");
+  $("#gateCard").classList.add("shake");
+  clearInterval(noobTimer);
+  $("#noob").textContent = "CONFIRMADO 💀";
+  $("#det13").textContent = "13 CONFIRMA ✅";
+  [523, 659, 784].forEach((f, k) => beep(f, .15, k * .12, "square", .05));
+
+  setTimeout(() => {
+    $("#flash").classList.add("go");
+    beep(1046, .4, 0, "square", .05);
+    boom({ particleCount: 180, spread: 110, startVelocity: 48, origin: { y: .6 } });
+    const end = Date.now() + 1400;
+    (function sides() {
+      boom({ particleCount: 5, angle: 60, spread: 60, origin: { x: 0, y: .7 } });
+      boom({ particleCount: 5, angle: 120, spread: 60, origin: { x: 1, y: .7 } });
+      if (Date.now() < end) requestAnimationFrame(sides);
+    })();
+    $("#gate").classList.add("gone");
+    document.body.classList.remove("locked");
+    $("#main").classList.add("show");
+    $("#ticker").classList.add("show");
+    setTimeout(() => $("#gate").remove(), 700);
+    setTimeout(() => toast("Aceitou a zoeira (sem volta)", "🤝"), 800);
+  }, 1000);
+});
+
+
+/* ---------- Entrada ao rolar ---------- */
+const io = new IntersectionObserver((ents) => {
+  ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: .12 });
+
+
+/* ---------- URNA ELETRÔNICA ---------- */
+const U = CONFIG.urna, screen = $("#screen");
+let digits = "", mode = "vote"; // vote | branco | fim
+
+// Foto da presidenta: carrega uma vez; se não existir, usa o emoji 😎
+const presSrc = (CONFIG.fotos || {}).presidenta;
+let presOk = false;
+if (presSrc) {
+  const pi = new Image();
+  pi.onload = () => { presOk = true; if (digits === U.numero && mode === "vote") renderUrna(); };
+  pi.src = presSrc;
+}
+
+for (let n = 1; n <= 9; n++) addKey(n);
+addKey(0, "zero");
+function addKey(n, extra = "") {
+  const k = el("button", "key " + extra, String(n));
+  k.addEventListener("click", () => {
+    if (mode === "fim") return;
+    if (mode === "branco") { mode = "vote"; digits = ""; }
+    if (digits.length >= U.numero.length) return;
+    digits += n; beep(880, .06, 0, "square", .04);
+    renderUrna();
+    if (digits === U.numeroProibido) banned();
+  });
+  $("#nums").append(k);
+}
+$("#kCorrige").addEventListener("click", () => { if (mode === "fim") return; digits = ""; mode = "vote"; beep(440, .08); renderUrna(); });
+$("#kBranco").addEventListener("click", () => { if (mode === "fim") return; digits = ""; mode = "branco"; beep(440, .08); renderUrna(); });
+$("#kConfirma").addEventListener("click", () => {
+  if (mode === "fim") return;
+  if (mode === "branco") { fim("Votou em branco no niver dela. Anotado. 📝", "😾", "TRAIÇÃO REGISTRADA"); return; }
+  if (digits === U.numeroProibido) { banned(); return; }
+  if (digits.length < U.numero.length) { shakeScreen(); beep(150, .25, 0, "sawtooth", .05); return; }
+  if (digits === U.numero) {
+    fim("13 confirma! A democracia do treze venceu", "🗳️", "ELEITA!");
+    boom({ particleCount: 200, spread: 120, origin: { y: .55 } });
+  } else {
+    fim("Voto nulo. A gente vai fingir que não viu.", "🙈", "VOTO SUSPEITO");
+  }
+});
+
+function shakeScreen() { screen.classList.remove("shake"); void screen.offsetWidth; screen.classList.add("shake"); }
+
+// Alguém digitou 22 😤
+function banned() {
+  shakeScreen(); buzz();
+  beep(200, .18, 0, "sawtooth", .07); beep(140, .35, .2, "sawtooth", .07);
+  toast("22 aqui NÃO. Número banido do niver!", "🚫", "TRIBUNAL DO PRESTO");
+}
+
+function fim(msg, icon, label) {
+  mode = "fim"; renderUrna();
+  [0, .09, .18, .27, .36].forEach((t, k) => beep(k % 2 ? 1250 : 1000, .08, t, "square", .05));
+  beep(1000, .45, .5, "square", .05);
+  setTimeout(() => toast(msg, icon, label), 500);
+}
+
+function renderUrna() {
+  const len = U.numero.length;
+  screen.classList.toggle("banned", digits === U.numeroProibido && mode === "vote");
+  if (mode === "fim") {
+    screen.innerHTML = `<div class="fim">FIM</div><button class="again" id="again">votar de novo</button>`;
+    $("#again").onclick = () => { digits = ""; mode = "vote"; renderUrna(); };
+    return;
+  }
+  if (mode === "branco") {
+    screen.innerHTML = `<p class="scr-small">SEU VOTO PARA</p><p class="scr-role">${esc(U.cargo)}</p>
+      <p class="scr-big">VOTO EM BRANCO??</p><p class="scr-txt">No aniversário dela?? Sem coração. 😾</p>
+      <p class="scr-hint">CONFIRMA pra assumir a traição • CORRIGE pra se redimir</p>`;
+    return;
+  }
+  const boxes = Array.from({ length: len }, (_, k) =>
+    `<span class="${k === digits.length ? "blink" : ""}">${esc(digits[k] || "")}</span>`).join("");
+  let body = "", hint = "Digite o número da candidata";
+  if (digits === U.numeroProibido) {
+    body = `<p class="scr-big">22?? AQUI NÃO! 🚫</p><p class="scr-txt">Esse número é banido deste aniversário. Lava a mão e tenta de novo.</p>`;
+    hint = "Aperte CORRIGE AGORA 😤";
+  } else if (digits.length === len && digits === U.numero) {
+    const foto = presOk ? `<img src="${esc(presSrc)}" alt="Foto da candidata">` : "😎";
+    body = `<div class="cand"><div class="cand-photo">${foto}</div>
+        <div class="cand-info"><p>Nome: <b>${esc(U.candidata)}</b></p><p>Partido: <b>${esc(U.partido)}</b></p></div></div>`;
+    hint = "Aperte CONFIRMA (verde) pra fazer história • CORRIGE pra reiniciar";
+  } else if (digits.length === len) {
+    body = `<p class="scr-big">NÚMERO ERRADO 😤</p><p class="scr-txt">VOTO NULO. Aqui só existe UMA candidata e você sabe o número.</p>`;
+    hint = "CONFIRMA pra anular (feio) • CORRIGE pra tentar de novo";
+  }
+  screen.innerHTML = `<p class="scr-small">SEU VOTO PARA</p><p class="scr-role">${esc(U.cargo)}</p>
+    <div class="digits">${boxes}</div>${body}<p class="scr-hint">${hint}</p>`;
+}
+renderUrna();
+
+
+/* ---------- ETAPA 3: os vídeos ---------- */
+const tagCores = ["cyan", "pink", "green", ""];
+CONFIG.videos.forEach((v, vi) => buildVideo(v, vi));
+function buildVideo(v, vi) {
+  const box = el("div", "clip reveal");
+  $("#clips").append(box);
+  if (v.etiqueta) box.append(el("span", "sticker clip-tag " + tagCores[vi % tagCores.length], v.etiqueta));
+  box.append(el("h3", "clip-title", v.titulo));
+  const frame = el("div", "frame"), inner = el("div", "frame-inner");
+  const rec = el("div", "rec"); rec.append(el("i"), document.createTextNode("AO VIVO"));
+  const vid = document.createElement("video");
+  vid.controls = true; vid.preload = "metadata";
+  vid.setAttribute("playsinline", ""); vid.setAttribute("webkit-playsinline", "");
+  vid.addEventListener("error", () => inner.replaceChildren(placeholder(v.arquivo, "Vídeo")));
+  vid.addEventListener("play", () => {
+    rec.style.display = "none";
+    document.querySelectorAll("#clips video").forEach((o) => { if (o !== vid) o.pause(); }); // pausa o outro vídeo
+  });
+  vid.addEventListener("pause", () => rec.style.display = "");
+  vid.src = v.arquivo + "#t=0.1"; // "#t=0.1" faz o iPhone mostrar o primeiro quadro em vez de tela preta
+  inner.append(rec, vid); frame.append(inner);
+
+  const reacts = el("div", "reacts");
+  [["😭 Chorei", "Choro registrado com sucesso"], ["🔁 De novo", "Assistindo de novo, né? Sabia"], ["❤️ Te amo", "Recíproco (mas continua nooba)"]]
+    .forEach(([label, msg], k) => {
+      const r = el("button", "react", label);
+      r.addEventListener("click", () => {
+        beep(600 + k * 150, .1, 0, "triangle", .07);
+        const rc = r.getBoundingClientRect();
+        boom({ particleCount: 25, spread: 60, startVelocity: 25, scalar: .7, origin: { x: (rc.left + rc.width / 2) / innerWidth, y: rc.top / innerHeight } });
+        if (k === 1) { try { vid.currentTime = 0; vid.play().catch(() => {}); } catch (e) {} }
+        toast(msg, label.split(" ")[0], "REAÇÃO REGISTRADA");
+      });
+      reacts.append(r);
+    });
+  box.append(frame, reacts);
+}
+
+
+/* ---------- ETAPA 4: loot boxes ---------- */
+const total = CONFIG.presentes.reduce((s, p) => s + (Number(p.valor) || 0), 0);
+CONFIG.presentes.forEach((p, i) => {
+  const [bg, c1, c2, rib] = PALETA[i % PALETA.length];
+  const b = el("button", "loot reveal");
+  b.style.cssText = `--bgc:${bg};--c1:${c1};--c2:${c2};--rib:${rib};--d:${(i * .4).toFixed(1)}s;rotate:${[-2, 2, 1, -1, -2, 2][i % 6]}deg`;
+  b.setAttribute("aria-label", `Abrir caixa ${i + 1}: ${p.caixa}`);
+  b.innerHTML = `<span class="rarity"></span>
+    <div class="gift"><div class="lid"><i></i></div><div class="body"></div></div>
+    <div class="loot-num">CAIXA #${i + 1}</div><div class="loot-sub"></div>
+    <span class="loot-store"></span>
+    <span class="seal">RESGATADO ✓</span>`;
+  b.querySelector(".rarity").textContent = p.raridade || "RARA";
+  b.querySelector(".loot-sub").textContent = p.caixa;
+  b.querySelector(".loot-store").textContent = `${p.loja} · ${brl(p.valor)}`;
+  if (opened.has(i)) b.classList.add("opened");
+  b.addEventListener("click", () => openBox(i, b));
+  $("#grid").append(b);
+});
+function updateCount() {
+  const got = [...opened].reduce((s, i) => s + (Number((CONFIG.presentes[i] || {}).valor) || 0), 0);
+  $("#lootCount").textContent = `${opened.size}/${CONFIG.presentes.length}`;
+  $("#lootTotal").textContent = `${brl(got)} de ${brl(total)}`;
+}
+updateCount();
+
+
+/* ---------- Modal ---------- */
+const modal = $("#modal"), card = $("#modalCard"), btnCopy = $("#btnCopy");
+let lastBox = null, copyTimer, scrollY0 = 0;
+const titles = ["CAIU NO PIX!", "TÁ RICA!", "LOOT DESBLOQUEADO!", "PATROCÍNIO LIBERADO!", "É TUDO SEU!", "13 CONFIRMA!"];
+
+function openBox(i, boxEl) {
+  if (boxEl.classList.contains("opening")) return;
+  lastBox = boxEl;
+  boxEl.classList.add("opening"); buzz();
+  [300, 380, 460, 560].forEach((f, k) => beep(f, .08, k * .12, "square", .04));
+
+  setTimeout(() => {
+    boxEl.classList.remove("opening");
+    const p = CONFIG.presentes[i];
+    card.style.setProperty("--mc", PALETA[i % PALETA.length][0]);
+    $("#mTitle").textContent = titles[i % titles.length];
+    $("#mRar").textContent = `CAIXA #${i + 1} · ${p.raridade || "RARA"}`;
+    $("#mPrize").textContent = `Gift Card ${p.loja}`;
+    $("#mValue").textContent = brl(p.valor);
+    $("#mCode").textContent = p.codigo;
+    $("#mJoke").textContent = p.piada || "";
+    btnCopy.dataset.code = p.codigo;
+    resetCopy();
+
+    // trava o fundo sem pular a página (funciona no iPhone)
+    scrollY0 = scrollY;
+    document.body.style.cssText = `position:fixed;top:-${scrollY0}px;left:0;right:0`;
+    modal.hidden = false;
+    requestAnimationFrame(() => modal.classList.add("open"));
+    btnCopy.focus({ preventScroll: true });
+    beep(1046, .3, 0, "square", .05);
+    boom({ particleCount: 150, spread: 100, startVelocity: 42, origin: { y: .5 } });
+
+    const first = !opened.has(i);
+    opened.add(i); saveOpened(opened);
+    boxEl.classList.add("opened"); updateCount();
+    if (first && opened.size === CONFIG.presentes.length) {
+      setTimeout(() => { toast(`Rica: ${brl(total)} em patrocínio!`, "💸"); boom({ particleCount: 250, spread: 160, origin: { y: .3 } }); }, 900);
+    }
+  }, reduced ? 0 : 550);
+}
+function closeModal() {
+  modal.classList.remove("open");
+  document.body.style.cssText = "";
+  window.scrollTo(0, scrollY0);
+  setTimeout(() => { modal.hidden = true; }, 260);
+  if (lastBox) lastBox.focus({ preventScroll: true });
+}
+$("#btnClose").addEventListener("click", closeModal);
+modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+
+function resetCopy() { clearTimeout(copyTimer); btnCopy.classList.remove("ok"); btnCopy.textContent = "Copiar código"; }
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px";
+    document.body.append(ta); ta.select(); ta.setSelectionRange(0, t.length);
+    let ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+    ta.remove(); return ok;
+  }
+}
+btnCopy.addEventListener("click", async () => {
+  const ok = await copyText(btnCopy.dataset.code || "");
+  btnCopy.classList.add("ok");
+  btnCopy.textContent = ok ? "Copiado! Vai gastar tudo! ✓" : "Não deu 😅 segura no código e copia";
+  beep(1320, .12, 0, "triangle", .07); buzz();
+  boom({ particleCount: 45, spread: 60, startVelocity: 25, scalar: .7, origin: { y: .7 } });
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(resetCopy, 3000);
+});
+
+
+/* ---------- Botão de reclamar ---------- */
+const complaints = [
+  ["Reclamação negada. Motivo: é seu aniversário.", "🚫"],
+  ["Protocolo 13-0712 aberto. Prazo de resposta: nunca.", "📄"],
+  ["O Tribunal do Presto manteve a decisão por unanimidade.", "⚖️"],
+  ["Reclamação enviada pro lixo com sucesso ✅", "🗑️"]
+];
+let ci = 0;
+$("#btnComplain").addEventListener("click", () => {
+  const [m, ic] = complaints[ci++ % complaints.length];
+  beep(180, .3, 0, "sawtooth", .05);
+  toast(m, ic, "SAC DA ZOEIRA");
+});
+
+document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
+</script>
+</body>
+</html>
